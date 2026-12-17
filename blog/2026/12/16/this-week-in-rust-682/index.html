@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <meta name="author" content="TWiR Contributors" />
+    <meta name="copyright" content="TWiR Contributors" />
+
+
+<meta name="keywords" content=", This Week in Rust, " />
+
+    <title>This Week in Rust 682  · This Week in Rust
+</title>
+
+
+    <link href="https://this-week-in-rust.org/rss.xml" type="application/rss+xml" rel="alternate" title="This Week in Rust - Full RSS Feed" />
+    <link href="https://this-week-in-rust.org/atom.xml" type="application/atom+xml" rel="alternate" title="This Week in Rust - Full Atom Feed" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" />
+    <!-- Search temporarily disabled. See https://github.com/rust-lang/this-week-in-rust/issues/4271
+    <link rel="stylesheet" href="https://files.stork-search.net/basic.css" />
+    <link rel="stylesheet" media="screen and (prefers-color-scheme: dark)" href="https://this-week-in-rust.org/themes/rusted/static/css/stork-dark.css"> -->
+
+    <link rel="stylesheet" href="/themes/rusted/static/css/web-min.css?0e4bee93" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.rust-lang.org/static/images/favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="https://www.rust-lang.org/static/images/favicon.svg" />
+    <link rel="mask-icon" href="https://www.rust-lang.org/static/images/safari-pinned-tab.svg" color="#000" />
+
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container wrapper">
+        <a class="site-title" href="https://this-week-in-rust.org/">This Week in Rust</a>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="container wrapper">
+<div class="post">
+  <header class="post-header">
+<div class="row post-title">
+  <div class="col-xs-12 col-sm-4">
+    <span class="small text-muted time-prefix">
+      <time pubdate="pubdate" datetime="2026-12-16T00:00:00-05:00">16 DEC 2026</time>
+    </span>
+  </div>
+  <div class="col-xs-12 col-sm-8 text-right custom-xs-text-left">
+    <a href="https://this-week-in-rust.org/blog/2026/12/16/this-week-in-rust-682/">This Week in Rust 682</a>
+  </div>
+</div>  </header>
+
+  <article class="post-content">
+    <p>Hello and welcome to another issue of <em>This Week in Rust</em>!
+<a href="https://www.rust-lang.org/">Rust</a> is a programming language empowering everyone to build reliable and efficient software.
+This is a weekly summary of its progress and community.
+Want something mentioned? Tag us at
+<a href="https://bsky.app/profile/thisweekinrust.bsky.social">@thisweekinrust.bsky.social</a> on Bluesky or
+<a href="https://mastodon.social/@thisweekinrust">@ThisWeekinRust</a> on mastodon.social, or
+<a href="https://github.com/rust-lang/this-week-in-rust">send us a pull request</a>.
+Want to get involved? <a href="https://github.com/rust-lang/rust/blob/main/CONTRIBUTING.md">We love contributions</a>.</p>
+<p><em>This Week in Rust</em> is openly developed <a href="https://github.com/rust-lang/this-week-in-rust">on GitHub</a> and archives can be viewed at <a href="https://this-week-in-rust.org/">this-week-in-rust.org</a>.
+If you find any errors in this week's issue, <a href="https://github.com/rust-lang/this-week-in-rust/pulls">please submit a PR</a>.</p>
+<p>Want TWIR in your inbox? <a href="https://this-week-in-rust.us11.list-manage.com/subscribe?u=fd84c1c757e02889a9b08d289&amp;id=0ed8b72485">Subscribe here</a>.</p>
+<h2 id="updates-from-rust-community"><a class="toclink" href="#updates-from-rust-community">Updates from Rust Community</a></h2>
+<!--
+
+Dear community contributors:
+Please read README.md for guidance on submissions.
+Each submitted link should be of the form:
+
+* [Title of the linked Page](https://example.com/my_article)
+
+If you add a link to a non-text content please prefix it with `[video]` or `[audio]`:
+
+* [video] [Title of the linked video](https://example.com/my_video_article)
+* [audio] [Title of the linked audio file](https://example.com/my_podcast)
+
+If you don't know which category to use, feel free to submit a PR anyway
+and just ask the editors to select the category.
+
+-->
+
+<h3 id="official"><a class="toclink" href="#official">Official</a></h3>
+<ul>
+<li><a href="https://blog.rust-lang.org/inside-rust/2026/12/10/leadership-council-update/">Leadership Council update (December 2026)</a></li>
+</ul>
+<h3 id="newsletters"><a class="toclink" href="#newsletters">Newsletters</a></h3>
+<ul>
+<li><a href="https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/">Rust Trends Issue 89 - Rust Rewrites Got Cheap. Proving Them Didn't</a></li>
+</ul>
+<h3 id="projecttooling-updates"><a class="toclink" href="#projecttooling-updates">Project/Tooling Updates</a></h3>
+<ul>
+<li><a href="https://zed.dev/blog/gpui-own-repository">GPUI Has Its Own Repository</a></li>
+</ul>
+<!-- IMPORTANT NOTE: We are no longer accepting pull request submissions for the Project/Tooling Updates section.
+See here for details: https://github.com/rust-lang/this-week-in-rust/issues/8575 -->
+
+<h3 id="observationsthoughts"><a class="toclink" href="#observationsthoughts">Observations/Thoughts</a></h3>
+<ul>
+<li><a href="https://pdiffley.dev/blog/rust_tokio_vs_std_mutex">Rust Tokio Mutex vs Std Mutex: It's not about performance</a></li>
+<li><a href="https://giong.run/">giong: the Rust async runtime built for the agent era</a></li>
+<li><a href="https://www.thenextgentechinsider.com/posts/why-the-rust-vs-go-choice-for-your-ai-serving-layer-depends-on-one-question-have-you-measured-a-gc-p">Why the Rust-vs-Go Choice for Your AI Serving Layer Depends on One Question: Have You Measured a GC Pause?</a></li>
+<li><a href="https://www.linkedin.com/pulse/aint-broke-rewrite-rust-rohit-mugalya-a-r-bf2af">If It ain't Broke, Rewrite It in Rust</a></li>
+<li><a href="https://d3nzus.github.io/posts/should-you-join-the-rustaceans/">Should you join the Rustaceans?</a></li>
+<li><a href="https://jyn.dev/rust-needs-to-decentralize/">Rust needs to decentralize</a></li>
+<li><a href="https://blog.jetbrains.com/rust/2026/12/09/rust-llm-policy/">AI Contributions to Open Source and Rust LLM Policy</a></li>
+<li><a href="https://blog.cloudflare.com/open-sourcing-infire/">Open-sourcing Infire: Lessons from building an inference engine in Rust</a></li>
+<li><a href="https://vilgelm.com/blog/19-cross-platform-rust-allocators-why-i-chose-mimalloc-over/">Cross-Platform Rust Allocators: Why I Chose mimalloc Over jemalloc (+ Space Sim Benchmarks)</a></li>
+<li><a href="https://kerkour.com/embedded-rust-quickstart-embassy">Getting started with embedded Rust and Embassy</a></li>
+</ul>
+<h3 id="rust-walkthroughs"><a class="toclink" href="#rust-walkthroughs">Rust Walkthroughs</a></h3>
+<ul>
+<li><a href="https://rust-glancer.github.io/blog/expanding-proc-macros-without-executing-them/">Expanding proc macros without executing them</a></li>
+<li><a href="https://www.printezisn.com/blog/post/building-a-chess-engine-in-rust/">Building a chess engine in Rust: from an immature thesis to a Lichess bot</a></li>
+<li><a href="https://derrors.github.io/iphone-control/en/blog/linux-wifi-tcp-quickack">An Extra 40 ms on Every Wi-Fi Request: iOS Nagle Meets Linux Delayed ACK</a></li>
+<li>[video] <a href="https://www.youtube.com/watch?v=8yyt0HkpNJk">More actors with Tokio by Rafael Bachmann</a></li>
+<li><a href="https://heikoseeberger.de/2026-12-14-replacing-flume/">Replacing flume made our actor mailboxes faster</a></li>
+<li><a href="https://scherzer.dev/Blog/20261215-rsphp-macros-c">RSPHP Part 3: C-based Macros</a></li>
+<li>[video] [series] <a href="https://www.youtube.com/watch?v=UKC7gNROOzE">Build a Wallet API in Rust — Part 11: Password Hashing and JWT Auth Done Right</a></li>
+</ul>
+<h3 id="miscellaneous"><a class="toclink" href="#miscellaneous">Miscellaneous</a></h3>
+<ul>
+<li><a href="https://www.theregister.com/columnists/2026/12/12/rustifarians-or-crustacean-rust-grows-ever-more-important-in-linux/5316030">Rustifarians or cRustacean? Rust grows ever more important in Linux</a></li>
+<li><a href="https://pker.xyz/posts/simpleDots">Dots on Die: Measuring &amp; Optimizing on CPU computes</a></li>
+</ul>
+<h2 id="crate-of-the-week"><a class="toclink" href="#crate-of-the-week">Crate of the Week</a></h2>
+<p>This week's crate is <a href="https://github.com/salamaashoush/ferridriver">ferridriver</a>, a Rust implementation of the Playwright browser automation API.</p>
+<p>Thanks to <a href="https://users.rust-lang.org/t/crate-of-the-week/2704/1738">Salama Ashoush</a> for the self-suggestion!</p>
+<p><a href="https://users.rust-lang.org/t/crate-of-the-week/2704">Please submit your suggestions and votes for next week</a>!</p>
+<h2 id="calls-for-testing"><a class="toclink" href="#calls-for-testing">Calls for Testing</a></h2>
+<p>An important step for RFC implementation is for people to experiment with the
+implementation and give feedback, especially before stabilization.</p>
+<p>If you are a feature implementer and would like your RFC to appear in this list, add a
+<code>call-for-testing</code> label to your RFC along with a comment providing testing instructions and/or
+guidance on which aspect(s) of the feature need testing.</p>
+<p><em>No calls for testing were issued this week by
+<a href="https://github.com/rust-lang/rust/issues?q=state%3Aopen%20label%3Acall-for-testing%20state%3Aopen">Rust</a>,
+<a href="https://github.com/rust-lang/cargo/issues?q=state%3Aopen%20label%3Acall-for-testing%20state%3Aopen">Cargo</a>,
+<a href="https://github.com/rust-lang/rustup/issues?q=state%3Aopen%20label%3Acall-for-testing%20state%3Aopen">Rustup</a> or
+<a href="https://github.com/rust-lang/rfcs/issues?q=label%3Acall-for-testing%20state%3Aopen">Rust language RFCs</a>.</em></p>
+<p><a href="https://github.com/rust-lang/this-week-in-rust/issues">Let us know</a> if you would like your feature to be tracked as a part of this list.</p>
+<h2 id="call-for-participation-events"><a class="toclink" href="#call-for-participation-events">Call for Participation - Events</a></h2>
+<p>Are you a new or experienced speaker looking for a place to share something cool? This section highlights events that are being planned and are accepting submissions to join their event as a speaker.</p>
+<!-- CFPs go here, use this format: * [**event name**](URL to CFP)| Date CFP closes in YYYY-MM-DD | city,state,country | Date of event in YYYY-MM-DD -->
+<!-- or if none - *No Calls for papers or presentations were submitted this week.* -->
+
+<p>If you are an event organizer hoping to expand the reach of your event, please submit a link to the website through a <a href="https://github.com/rust-lang/this-week-in-rust">PR to TWiR</a> or by reaching out on <a href="https://bsky.app/profile/thisweekinrust.bsky.social">Bluesky</a> or <a href="https://mastodon.social/@thisweekinrust">Mastodon</a>!</p>
+<h2 id="updates-from-the-rust-project"><a class="toclink" href="#updates-from-the-rust-project">Updates from the Rust Project</a></h2>
+<p>630 pull requests were <a href="https://github.com/search?q=is%3Apr+org%3Arust-lang+is%3Amerged+merged%3A2026-12-08..2026-12-15">merged in the last week</a></p>
+<h4 id="compiler"><a class="toclink" href="#compiler">Compiler</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/rust/pull/166450">add syntax for temporary re-scoping operators</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167028">borrowck: use <code>mir_def_id</code> instead of <code>hir_id.owner.def_id</code> for <code>typeck</code> in mutability errors</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167046">disallow visibility on item-level const blocks</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/163335">MIR move elimination (1/6): MIR preparation</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167508">suggest <code>const impl</code> instead of <code>impl const</code> in E0379</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167098">suggest <code>else if</code> for <code>elseif</code>, <code>elsif</code> and <code>elif</code></a></li>
+</ul>
+<h4 id="library"><a class="toclink" href="#library">Library</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/rust/pull/167290">deprecate 'fast' floating point primitive intrinsics</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167427">drop the allocator in <code>Arc::into_inner</code> when other strong refs remain</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/165089">std: stabilize <code>windows_unix_domain_sockets</code></a></li>
+</ul>
+<h4 id="cargo"><a class="toclink" href="#cargo">Cargo</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/cargo/pull/17871">add <code>availability</code> field to the index schema</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17882">account for symlinks when trimming paths</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17906">avoid toutoc bug when duplicating objects</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17888"><code>builtin-dep</code>: Add Builtin Source and synthetic builtin packages</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17830"><code>cli</code>: Add --debug CLI flag</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17909"><code>config</code>: enable <code>flatten_help</code> for <code>cargo config</code></a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17881">git cli resolve ref</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17868"><code>http</code>: remove SSL version cap for Windows</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17717">output the status progress bar using a single write</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17645">prevent direct tool recursion</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17883"><code>resolver</code>: consider availability during resolution</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17879"><code>yank</code>: warn when no newer version is available</a></li>
+</ul>
+<h4 id="rustdoc"><a class="toclink" href="#rustdoc">Rustdoc</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/rust/pull/167553">don't add extern imports to <code>inlined_foreigns</code> unless they're inlined</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167207">merge <code>SharedContext</code> into <code>Context</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167022">render unsafe fields in HTML</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167561">use the correct item name when inlining docs with <code>::{self}</code></a></li>
+</ul>
+<h4 id="clippy"><a class="toclink" href="#clippy">Clippy</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18238"><code>digit_groupings</code>: change applicability back to MachineApplicable</a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/17698"><code>large_futures</code>: lint when the future is user code but the await is macro-generated</a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18249">added MSRV check (≥1.100.0) to <code>empty_enums</code></a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18115">extended <code>get_first</code> lint to lint mut variant as well</a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18129">fix <code>needless-pass-by-ref-mut</code> span calculation for parenthesized type</a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18166">fix <code>nonminimal_bool</code> and <code>overly_complex_bool_expr</code> suggesting <code>||</code> without parentheses in let chains</a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18240">fix <code>ptr_arg</code> ICE when having escaping bound vars</a></li>
+<li><a href="https://github.com/rust-lang/rust-clippy/pull/18199">fix <code>question_mark</code> suggestion error when having <code>ref</code> or <code>ref mut</code> in <code>match</code></a></li>
+</ul>
+<h4 id="rust-analyzer"><a class="toclink" href="#rust-analyzer">Rust-Analyzer</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/23781">support flycheckWorkspace runnable in rust-project.json</a></li>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/23816">fix <code>rustc_private</code> proc macro discovery when crate name contains '-'</a></li>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/23819">SCIP <code>enclosing_range</code> should be lexically enclosing</a></li>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/23806">fix panic on <code>self_</code> as a parameter name</a></li>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/23798">reject rename in braced and starred use statements</a></li>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/22127">set the never type fallback to <code>!</code></a></li>
+<li><a href="https://github.com/rust-lang/rust-analyzer/pull/23827">two small token tree perf improvements</a></li>
+</ul>
+<h3 id="rust-compiler-performance-triage"><a class="toclink" href="#rust-compiler-performance-triage">Rust Compiler Performance Triage</a></h3>
+<p>Excellent week for performance, with a few significant improvements that led
+to average 3.7% less instructions across primary benchmarks.</p>
+<p>Triage done by <strong>@simulacrum</strong>.
+Revision range: <a href="https://perf.rust-lang.org/?start=1a70eb840fb8121ed6a80998b2c2d229a4db001a&amp;end=5ec8cf47b045e3edffe3b65a1df6f3271c15833f&amp;absolute=false&amp;stat=instructions%3Au">1a70eb84..5ec8cf47</a></p>
+<p><strong>Summary</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">(instructions:u)</th>
+<th style="text-align: center;">mean</th>
+<th style="text-align: center;">range</th>
+<th style="text-align: center;">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Regressions ❌ <br /> (primary)</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">Regressions ❌ <br /> (secondary)</td>
+<td style="text-align: center;">2.1%</td>
+<td style="text-align: center;">[0.2%, 4.7%]</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr>
+<td style="text-align: center;">Improvements ✅ <br /> (primary)</td>
+<td style="text-align: center;">-3.7%</td>
+<td style="text-align: center;">[-39.1%, -0.6%]</td>
+<td style="text-align: center;">363</td>
+</tr>
+<tr>
+<td style="text-align: center;">Improvements ✅ <br /> (secondary)</td>
+<td style="text-align: center;">-2.7%</td>
+<td style="text-align: center;">[-60.2%, -0.3%]</td>
+<td style="text-align: center;">339</td>
+</tr>
+<tr>
+<td style="text-align: center;">All ❌✅ (primary)</td>
+<td style="text-align: center;">-3.7%</td>
+<td style="text-align: center;">[-39.1%, -0.6%]</td>
+<td style="text-align: center;">363</td>
+</tr>
+</tbody>
+</table>
+<p>3 Regressions, 9 Improvements, 7 Mixed; 3 of them in rollups
+188 artifact comparisons made in total</p>
+<p><a href="https://github.com/rust-lang/rustc-perf/blob/main/triage/2026/2026-12-13.md">Full report here</a></p>
+<h3 id="approved-rfcs"><a class="toclink" href="#approved-rfcs"><a href="https://github.com/rust-lang/rfcs/commits/main">Approved RFCs</a></a></h3>
+<p>Changes to Rust follow the Rust <a href="https://github.com/rust-lang/rfcs#rust-rfcs">RFC (request for comments) process</a>. These
+are the RFCs that were approved for implementation this week:</p>
+<ul>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4031">ci: Resolve most <code>zizmor</code> findings as of <code>zizmor@1.32.0</code></a></li>
+</ul>
+<h3 id="final-comment-period"><a class="toclink" href="#final-comment-period">Final Comment Period</a></h3>
+<p>Every week, <a href="https://www.rust-lang.org/team.html">the team</a> announces the 'final comment period' for RFCs and key PRs
+which are reaching a decision. Express your opinions now.</p>
+<h4 id="tracking-issues-prs"><a class="toclink" href="#tracking-issues-prs">Tracking Issues &amp; PRs</a></h4>
+<h5 id="rust"><a class="toclink" href="#rust"><a href="https://github.com/rust-lang/rust/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen">Rust</a></a></h5>
+<ul>
+<li><a href="https://github.com/rust-lang/rust/pull/163753">implement <code>PartialEq&lt;VecDeque&lt;U&gt;&gt;</code> for <code>Vec&lt;T&gt;</code>, <code>&amp;[T]</code>, <code>&amp;mut [T]</code>, <code>[T; N]</code>, <code>&amp;[T; N]</code> and <code>&amp;mut [T; N]</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/163365">Register wf obligation for closure's return type</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167412"><code>JoinHandle::is_finished</code>: check if the thread has exited on Windows</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167397">JoinHandle: mention that is_finished does not account for TLS destructors</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/166614">preserve alias-bound proof source when candidate merging is ambiguous</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/164200">Guarantee that the global allocator never unwinds</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/165256">Fix where clause parsing of type aliases &amp; const items</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/167295">std: Map <code>ENOPROTOOPT</code> and <code>WSAENOPROTOOPT</code> to <code>Unsupported</code> rather than <code>Uncategorized</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/issues/121641">Tracking Issue for <code>OnceCell/Lock::get_mut_or_init</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/166245">fmt: Implement <code>Debug</code> for <code>Formatter</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/165714">rustdoc: Simplify tabs handling in "settings" popover</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/166789">Document that SocketAddrV6 flowinfo is OS-dependent</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/165447">Fix Command::spawn, Command::status, and Command::exec returning InvalidInput error when env with interior nul byte was added and then removed/cleared out</a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/166442">Stabilize feature <code>unix_kill_process_group</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/166148">stabilize <code>Box::new_uninit_in</code> and <code>Box::new_zeroed_in</code></a></li>
+<li><a href="https://github.com/rust-lang/rust/pull/166184">std: map Haiku's B_UNSUPPORTED to ErrorKind::Unsupported</a></li>
+</ul>
+<h5 id="rust-rfcs"><a class="toclink" href="#rust-rfcs"><a href="https://github.com/rust-lang/rfcs/issues?q=state%3Aopen%20label%3Afinal-comment-period%20state%3Aopen">Rust RFCs</a></a></h5>
+<ul>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4032">Security team charter</a></li>
+</ul>
+<h5 id="cargo_1"><a class="toclink" href="#cargo_1"><a href="https://github.com/rust-lang/cargo/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen">Cargo</a></a></h5>
+<ul>
+<li><a href="https://github.com/rust-lang/cargo/pull/17784">fix(install)!: <code>install.root</code> is now always config relative</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17844">fix(config)!: Don't merge alias between layers</a></li>
+<li><a href="https://github.com/rust-lang/cargo/pull/17533">feat: stabilize <code>-Cembed-metadata=no</code> as rlib default behavior</a></li>
+<li><a href="https://github.com/rust-lang/cargo/issues/17858">min-publish-age: 1 yanked crate stales all unrelated crates</a></li>
+</ul>
+<h5 id="compiler-team-mcps-only"><a class="toclink" href="#compiler-team-mcps-only"><a href="https://github.com/rust-lang/compiler-team/issues?q=label%3Amajor-change%20label%3Afinal-comment-period%20state%3Aopen">Compiler Team</a> <a href="https://forge.rust-lang.org/compiler/mcp.html">(MCPs only)</a></a></h5>
+<ul>
+<li><a href="https://github.com/rust-lang/compiler-team/issues/1059">Add <code>-Z daemon</code> to keep rustc running as a daemon for incremental</a></li>
+<li><a href="https://github.com/rust-lang/compiler-team/issues/1058">Compilation mode that collects everything from the executable crate</a></li>
+<li><a href="https://github.com/rust-lang/compiler-team/issues/1054">Demote <code>i586-unknown-linux-{gnu,musl}</code> from tier 2 to tier 3</a></li>
+<li><a href="https://github.com/rust-lang/compiler-team/issues/1057">Remove extra pointer indirection from <code>#[linkage]</code> extern static</a></li>
+<li><a href="https://github.com/rust-lang/compiler-team/issues/1056">AST constructors</a></li>
+<li><a href="https://github.com/rust-lang/compiler-team/issues/1055">Add <code>-Zunstable-target-features</code> and require it to pass unstable features in <code>-Ctarget-feature</code></a></li>
+</ul>
+<p><em>No Items entered Final Comment Period this week for
+<a href="https://github.com/rust-lang/lang-team/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen">Language Team</a>,
+<a href="https://github.com/rust-lang/reference/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen">Language Reference</a>,
+<a href="https://github.com/rust-lang/leadership-council/issues?q=state%3Aopen%20label%3Afinal-comment-period%20state%3Aopen">Leadership Council</a> or
+<a href="https://github.com/rust-lang/unsafe-code-guidelines/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen">Unsafe Code Guidelines</a>.</em>
+Let us know if you would like your PRs, Tracking Issues or RFCs to be tracked as a part of this list.</p>
+<h3 id="new-and-updated-rfcs"><a class="toclink" href="#new-and-updated-rfcs"><a href="https://github.com/rust-lang/rfcs/pulls">New and Updated RFCs</a></a></h3>
+<ul>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4041">RFC: Signed registry index</a></li>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4038">RFC: TUF (The Update Framework) Context</a></li>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4039">RFC: TUF Repository</a></li>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4042">RFC: TUF channel manifests</a></li>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4040">RFC: Merkle tree registry index</a></li>
+<li><a href="https://github.com/rust-lang/rfcs/pull/4043">RFC: TUF for rustup</a></li>
+</ul>
+<h3 id="project-goals"><a class="toclink" href="#project-goals">Project Goals</a></h3>
+<p>Project Goals are a way to make changes in Rust. You commit to doing the work and providing regular updates and we'll help match you up with reviewers, experts in the area and possibly even sponsors. Do you have an idea you'd like to pursue, but don't know where to start? <a href="https://goals.rust-lang.org/how_to/propose_a_goal.html">Propose a new goal</a> or <a href="https://rust-lang.zulipchat.com/#narrow/channel/478266-goals.2Fmeta">talk to us on Zulip</a> and we'll help you out!</p>
+<h4 id="accepted"><a class="toclink" href="#accepted">Accepted</a></h4>
+<ul>
+<li><a href="https://goals.rust-lang.org/2026/reflect-from-wasm.html">Reflect from Wasm</a></li>
+<li><a href="https://goals.rust-lang.org/2026/extend-reflection-for-code-analysis.html">Extend reflection for custom code analysis</a></li>
+<li><a href="https://goals.rust-lang.org/2026/modeling-downstream-registry-divergence.html">Modeling downstream registry divergence</a></li>
+</ul>
+<h4 id="proposed"><a class="toclink" href="#proposed">Proposed</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/goals/pull/889">Add a goal for managing the Goals program</a></li>
+</ul>
+<h4 id="recently-updated"><a class="toclink" href="#recently-updated">Recently Updated</a></h4>
+<ul>
+<li><a href="https://github.com/rust-lang/goals/issues/620#issuecomment-7588800926">Architectural groundwork for expansion-time evaluation</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/623#issuecomment-7309664179">Async statemachine optimisation</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/624#issuecomment-7320210396">BorrowSanitizer</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/274#issuecomment-7386541021">build-std</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/104#issuecomment-7364406095">Continue resolving <code>cargo-semver-checks</code> blockers for merging into cargo</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/816#issuecomment-7320022394">crates.io hardening against supply chain attacks</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/630#issuecomment-7387615321">Dictionary Passing Style Experiment</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/749#issuecomment-7387546200">End-to-End Executable Rust Specification</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/100#issuecomment-7418509406">Full Const Generics</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/635#issuecomment-7418169362">Immobile types and guaranteed destructors</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/637#issuecomment-7403625005">Implement Verifiable Mirroring Prototype</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/406#issuecomment-7393374694">min type reflection</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/621#issuecomment-7418930294">Next-Gen Region Constraints</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/646#issuecomment-7381337579">Prepare TAIT + RTN for stabilization</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/121#issuecomment-7346513239">Promoting Parallel Front End</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/820#issuecomment-7351229081">Simplify the simpleinfra IaC setup</a></li>
+<li><a href="https://github.com/rust-lang/goals/issues/113#issuecomment-7418124493">Stabilize the next-generation trait solver</a></li>
+</ul>
+<p>Goal owners: want to see your goal listed here? Write an update \o/.</p>
+<h2 id="upcoming-events"><a class="toclink" href="#upcoming-events">Upcoming Events</a></h2>
+<p>Rusty Events between 2026-12-16 - 2027-01-13 🦀</p>
+<h3 id="virtual"><a class="toclink" href="#virtual">Virtual</a></h3>
+<ul>
+<li>2026-12-16 | Hybrid (Vancouver, CA) | <a href="https://www.meetup.com/vancouver-rust">Vancouver Rust</a><ul>
+<li><a href="https://www.meetup.com/vancouver-rust/events/315210235/"><strong>Rust Study/Hack/Hang-out</strong></a></li>
+</ul>
+</li>
+<li>2026-12-17 | Virtual (Berlin, DE) | <a href="https://www.meetup.com/rust-berlin">Rust Berlin</a><ul>
+<li><a href="https://www.meetup.com/rust-berlin/events/317328457/"><strong>Rust Hack and Learn</strong></a></li>
+</ul>
+</li>
+<li>2026-12-20 | Virtual (Dallas, TX, US) | <a href="https://www.meetup.com/dallasrust">Dallas Rust User Meetup</a><ul>
+<li><a href="https://www.meetup.com/dallasrust/events/316563036/"><strong>Rust Deep Learning: Third Sunday</strong></a></li>
+</ul>
+</li>
+<li>2026-12-22 | Virtual (Dallas, TX, US) | <a href="https://www.meetup.com/dallasrust">Dallas Rust User Meetup</a><ul>
+<li><a href="https://www.meetup.com/dallasrust/events/310254766/"><strong>Fourth Tuesday Rust Bookclub</strong></a></li>
+</ul>
+</li>
+<li>2026-12-28 | Virtual | <a href="https://discord.cot.rs/">Cot.rs</a><ul>
+<li><a href="https://discord.gg/QJS9G4AKp?event=1483942519350759444"><strong>Cot.rs Monthly Town Hall</strong></a></li>
+</ul>
+</li>
+<li>2026-12-31 | Virtual (Berlin, DE) | <a href="https://www.meetup.com/rust-berlin">Rust Berlin</a><ul>
+<li><a href="https://www.meetup.com/rust-berlin/events/317328460/"><strong>Rust Hack and Learn</strong></a></li>
+</ul>
+</li>
+<li>2026-12-31 | Virtual (Göteborg, SE) | <a href="https://www.meetup.com/rustgbg">Rust Göteborg</a><ul>
+<li><a href="https://www.meetup.com/rustgbg/events/317268585/"><strong>We Are Moving to Göteborg Socials and Afterwork Club! New chapter for us🎉❤️</strong></a></li>
+</ul>
+</li>
+<li>2027-01-03 | Virtual (Dallas, TX, US) | <a href="https://www.meetup.com/dallasrust">Dallas Rust User Meetup</a><ul>
+<li><a href="https://www.meetup.com/dallasrust/events/316331279/"><strong>Rust Deep Learning: First Sunday</strong></a></li>
+</ul>
+</li>
+<li>2027-01-04 | Virtual | <a href="https://luma.com/rust-maven">Rust 🦀 Maven</a><ul>
+<li><a href="https://luma.com/omlooqv8"><strong>Cursed Rust - Milan Šedivý</strong></a></li>
+</ul>
+</li>
+<li>2027-01-05 | Virtual | <a href="https://luma.com/rust-maven">Rust 🦀 Maven</a><ul>
+<li><a href="https://luma.com/hzqn09bv"><strong>ComChan: A Blazingly Fast serial monitor with a plotter TUI written in Rust - Vaishnav Sabari Girish</strong></a></li>
+</ul>
+</li>
+<li>2027-01-05 | Virtual (London, UK) | <a href="https://www.meetup.com/women-in-rust">Women in Rust</a><ul>
+<li><a href="https://www.meetup.com/women-in-rust/events/317045426/"><strong>Rust Conferences CfP session</strong></a></li>
+</ul>
+</li>
+<li>2027-01-06 | Virtual (Indianapolis, IN, US) | <a href="https://www.meetup.com/indyrs">Indy Rust</a><ul>
+<li><a href="https://www.meetup.com/indyrs/events/317792309/"><strong>Indy.rs - with Social Distancing</strong></a></li>
+</ul>
+</li>
+</ul>
+<h3 id="europe"><a class="toclink" href="#europe">Europe</a></h3>
+<ul>
+<li>2026-12-17 | Bergen, NO | <a href="https://www.meetup.com/bergen-rust-new-technology/events/">Rust Bergen</a><ul>
+<li><a href="https://www.meetup.com/bergen-rust-new-technology/events/317552826/"><strong>Rust &amp; AI: Show and Tell</strong></a></li>
+</ul>
+</li>
+<li>2026-12-19 | Stockholm, SE | <a href="https://www.meetup.com/stockholm-rust">Stockholm Rust</a><ul>
+<li><a href="https://www.meetup.com/stockholm-rust/events/317751018/"><strong>Ferris' Fika Forum #33</strong></a></li>
+</ul>
+</li>
+<li>2026-12-22 | Leipzig, DE | <a href="https://www.meetup.com/rust-modern-systems-programming-in-leipzig">Rust - Modern Systems Programming in Leipzig</a><ul>
+<li><a href="https://www.meetup.com/rust-modern-systems-programming-in-leipzig/events/313816504/"><strong>Topic TBD</strong></a></li>
+</ul>
+</li>
+</ul>
+<h3 id="north-america"><a class="toclink" href="#north-america">North America</a></h3>
+<ul>
+<li>2026-12-16 | Chicago, IL, US | <a href="https://www.meetup.com/chicago-rust-meetup">Chicago Rust Meetup</a><ul>
+<li><a href="https://www.meetup.com/chicago-rust-meetup/events/317792757/"><strong>Rust Happy Hour</strong></a></li>
+</ul>
+</li>
+<li>2026-12-16 | Hybrid (Vancouver, CA) | <a href="https://www.meetup.com/vancouver-rust">Vancouver Rust</a><ul>
+<li><a href="https://www.meetup.com/vancouver-rust/events/315210235/"><strong>Rust Study/Hack/Hang-out</strong></a></li>
+</ul>
+</li>
+<li>2026-12-19 | Boston, MA, US | <a href="https://www.meetup.com/bostonrust">Boston Rust Meetup</a><ul>
+<li><a href="https://www.meetup.com/bostonrust/events/317664732/"><strong>Lechmere Rust Lunch, Dec 19</strong></a></li>
+</ul>
+</li>
+<li>2027-01-02 | Boston, MA, US | <a href="https://www.meetup.com/bostonrust">Boston Rust Meetup</a><ul>
+<li><a href="https://www.meetup.com/bostonrust/events/317664739/"><strong>Chinatown Rust Lunch, Jan 2</strong></a></li>
+</ul>
+</li>
+<li>2027-01-07 | Saint Louis, MO, US | <a href="https://www.meetup.com/stl-rust">STL Rust</a><ul>
+<li><a href="https://www.meetup.com/stl-rust/events/316900080/"><strong>Rust iterators and streams</strong></a></li>
+</ul>
+</li>
+<li>2027-01-09 | Boston, MA, US | <a href="https://www.meetup.com/bostonrust">Boston Rust Meetup</a><ul>
+<li><a href="https://www.meetup.com/bostonrust/events/317664743/"><strong>Allston Rust Lunch, Jan 9</strong></a></li>
+</ul>
+</li>
+</ul>
+<p>If you are running a Rust event please add it to the <a href="https://www.google.com/calendar/embed?src=apd9vmbc22egenmtu5l6c5jbfc%40group.calendar.google.com">calendar</a> to get
+it mentioned here. Please remember to add a link to the event too.
+Email the <a href="mailto:community-team@rust-lang.org">Rust Community Team</a> for access.</p>
+<h2 id="jobs"><a class="toclink" href="#jobs">Jobs</a></h2>
+<p>Please see the latest <a href="https://www.reddit.com/r/rust/comments/1xzlbqp/official_rrust_whos_hiring_thread_for_jobseekers/">Who's Hiring thread on r/rust</a></p>
+<h1 id="quote-of-the-week"><a class="toclink" href="#quote-of-the-week">Quote of the Week</a></h1>
+<blockquote>
+<p>And now we have an entire, modern, feature complete filesystem, 100% in Rust. Oh my. I finally get to work in a language with a real type system :)</p>
+</blockquote>
+<p>– <a href="https://www.patreon.com/bcachefs/posts/and-now-we-are-178028089">Kent Overstreet on his blog</a></p>
+<p>Despite a lack of suggestions, llogiq is fairly pleased with his choice.</p>
+<p><a href="https://users.rust-lang.org/t/twir-quote-of-the-week/328">Please submit quotes and vote for next week!</a></p>
+<p>This Week in Rust is edited by:</p>
+<ul>
+<li><a href="https://github.com/nellshamrell">nellshamrell</a></li>
+<li><a href="https://github.com/llogiq">llogiq</a></li>
+<li><a href="https://github.com/ericseppanen">ericseppanen</a></li>
+<li><a href="https://github.com/extrawurst">extrawurst</a></li>
+<li><a href="https://github.com/U007D">U007D</a></li>
+<li><a href="https://github.com/mariannegoldin">mariannegoldin</a></li>
+<li><a href="https://github.com/bdillo">bdillo</a></li>
+<li><a href="https://github.com/opeolluwa">opeolluwa</a></li>
+<li><a href="https://github.com/bnchi">bnchi</a></li>
+<li><a href="https://github.com/KannanPalani57">KannanPalani57</a></li>
+<li><a href="https://github.com/tzilist">tzilist</a></li>
+</ul>
+<p><em>Email list hosting is sponsored by <a href="https://foundation.rust-lang.org/">The Rust Foundation</a></em></p>
+<p><small><a href="REDDIT_LINK_HERE">Discuss on r/rust</a></small></p>
+  </article>
+
+<nav class="post-neighbors">
+  <a  class="neighbor prev-article" href="https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/">
+    <span class="neighbor-arrow">«</span>
+    <span class="neighbor-content">
+      <span class="neighbor-label">Previous:</span>
+      <span class="neighbor-title">This Week in Rust 681</span>
+    </span>
+  </a>
+
+</nav>
+</div>
+
+<div class="row text-center">
+  <h3> Like what you see? Subscribe! </h3>
+</div>
+
+<div class="row">
+  <div class="col-sm-1"></div>
+  <div class="col-sm-10">
+    <form action="//this-week-in-rust.us11.list-manage.com/subscribe/post?u=fd84c1c757e02889a9b08d289&amp;id=0ed8b72485" method="post" novalidate>
+      <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+      <div class="out-of-view-input"><input type="text" name="b_fd84c1c757e02889a9b08d289_0ed8b72485" tabindex="-1" value=""></div>
+      <div class="input-group input-group-lg">
+        <input type="email" name="EMAIL" class="form-control" placeholder="Enter your email" />
+        <span class="input-group-btn">
+          <input type="submit" name="subscribe" class="btn btn-default btn-primary" value="Subscribe!" />
+        </span>
+      </div>
+      <span class="help-block small text-muted">Receive a weekly newsletter. Easy to unsubscribe and no spam, promise.</span>
+    </form>
+  </div>
+  <div class="col-sm-1"></div>
+</div>      </div>
+    </div>
+
+    <footer>
+      <div class="container wrapper">
+        <div class="row">
+          <div class="col-sm-4 col-xs-12">
+            <ul class="list-unstyled">
+              <li><a href="https://this-week-in-rust.org/blog/archives/index.html">past issues</a></li>
+              <li><a href="https://this-week-in-rust.org/atom.xml">atom feed</a></li>
+              <li><a href="https://this-week-in-rust.org/rss.xml">rss feed</a></li>
+              <li><a href="https://github.com/rust-lang/this-week-in-rust">source code</a></li>
+            </ul>
+          </div>
+          <div class="col-sm-4 col-xs-12">
+            <ul class="list-unstyled">
+              <li><a href="https://bsky.app/profile/thisweekinrust.bsky.social">bluesky</a></li>
+              <li><a href="https://mastodon.social/@thisweekinrust">mastodon</a></li>
+            </ul>
+          </div>
+          <div class="col-sm-4 col-xs-12 text-right custom-xs-text-left">
+            <ul class="list-unstyled">
+              <li><a href="https://this-week-in-rust.org/pages/privacy-policy.html">privacy policy</a></li>
+              <li><a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">cc-by-sa-4.0</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
